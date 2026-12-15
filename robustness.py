@@ -89,7 +89,7 @@ def upstream_results():
         try:
             os.chdir(workspace)
             with redirect_stdout(log):
-                base = runpy.run_path(str(ROOT / "6078Project_full.py"))
+                base = runpy.run_path(str(ROOT / "replication.py"))
                 out_of_sample = runpy.run_path(str(ROOT / "extension1.py"))
                 regimes = runpy.run_path(str(ROOT / "extension2.py"))
                 with plt.rc_context():
@@ -113,7 +113,7 @@ def strategy_returns(base, out_of_sample, regimes):
     baseline = monthly(base["BASE_RETURNS"]["H-L"])
     gaps = []
     for name, comparison in (
-        ("6078Project_full.py", sample(baseline, FULL)),
+        ("replication.py", sample(baseline, FULL)),
         ("extension2.py", monthly(regimes["results"][ORIGINAL]["H-L"])),
     ):
         if not original.index.equals(comparison.index):
